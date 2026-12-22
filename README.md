@@ -1,54 +1,49 @@
-# ChainZooming verification code
+# ChainZooming | Ranking verification
 
-This repository contains the evaluation scripts only. The processed inputs and integrity manifest are distributed separately in the manuscript supplement, Verification.zip (SHA-256 d18a6f5f7ea888dfa0d6c6cbdbc2bd4064bcff37d30719b43ff04072d96c8f2a). Extract that archive into a fresh directory and run the included matching scripts there. The instructions below describe the complete supplementary archive.
+Download this repository or clone it. From the repository root run
 
-# ChainZooming | Verification materials
-
-This archive supports offline checks of reported rankings from saved outputs.
-Extract to a writable folder. In a fresh Python 3.10 environment run
-
-    python -m pip install -r requirements.txt
     python verify.py
 
-Run without Python optimization flags. An optional command, python plot_figure6.py,
-recreates Figure 6. No blockchain connection, API key or GPU is required after
-dependency installation. A successful run ends with "All packaged checks passed."
-The scripts write review_budgets.csv and derived tables in daily/. Subsequent
-runs replace these derived files.
+Python 3.8 or later with the standard library is sufficient for the ranking checks.
+No separate data download, wallet, API key, GPU or network access is needed.
+For the optional Figure 6 plot, use Python 3.10 and run
 
-## Evidence guide
+    python -m pip install -r requirements.txt
+    python plot_figure6.py
 
-- checks/scores.parquet contains weak targets and test scores for 15,120 addresses.
-  check_scores.py recomputes AUROC, average precision, F1 at saved thresholds,
-  and precision and recall at 50, 100, 200 and 500. checks/table2.csv includes
-  auxiliary rows. Use Original_OR for the reference ChainZooming row.
-- reference/issuer_ranks.csv is the source for the issuer comparison. The five
-  rules and rule-trained logistic control use the same 52,919 training targets as
-  the reference. Seed 0 denotes a deterministic control. Case numbers are local
-  to each period. Ranks start at one. AP uses the end of each tied group. Fixed
-  budgets use the saved address ordering within ties. The 26 initial and 94 later
-  listings belong to one cohort. Unlisted candidates are unlabeled.
-- reference/check_evidence.py checks Tables S2 to S4 against the archived
-  supplement. S, T and L mean structure, time and paths. U and V denote further
-  structural fits. reference/check_original.py checks weak AP and paired
-  intervals on four partitions. Joint fits are in checks/joint_subsets.parquet.
-- checks/ contains S4 summaries of sensitivity, perturbation, runtime and
-  attribution. Saved histories support checkpoint checks. Summary files alone
-  cannot reproduce the original perturbations, hardware timings or training.
-- daily/ contains exploratory S5 controls, including additional variants and
-  paired comparisons. They do not replace the reference branches.
-- Figure6_ranks.csv contains the two illustrative cases. check_cases.py compares
-  their ranks with the issuer file and exports retrieval counts by seed.
+The figure script writes Figure6.png, Figure6.svg and preview.png in the working copy.
+The ranking script first verifies SHA256SUMS and prints recomputed values for comparison with the paper.
 
-## Source and scope
+## What is included
 
-The authors obtained sampled Ethereum Tether transfer records through Etherscan.
-Contract 0xdac17f958d2ee523a2206206994597c13d831ec7.
-INPUT_SHA256.txt identifies the three source files used for reconstruction.
-Storage-period names do not denote training, validation or test address splits.
-Blockchain events and historical contract states concern the same issuer action.
-These checks take the stored labels, predictions and ranks as inputs. They do
-not reconstruct the sample, validate the original split from raw transactions,
-query historical contract states or retrain the encoders. The archive omits
-transaction rows, address keys, complete candidate predictions and checkpoints.
-SHA256SUMS.txt checks file integrity, not the provenance of experimental data.
+- Table 2. data/weak.csv.gz contains one row per weak positive, method and seed.
+  The test has 397 weak positives among 15,120 targets. Original_OR denotes ChainZooming.
+  The field predicted counts all targets at or above the validation-selected threshold.
+  It allows F1 to be checked without releasing scores or identifiers.
+- Table 3 and Tables S3–S4. data/views0.csv.gz covers the main split. Prefixes or,
+  joint and repr denote fixed score fusion, joint refitting and a classifier on frozen features.
+  S, T and L are structure, time and paths. sss averages three structural fits.
+  reprSUV uses the features of three structural fits. Files views1–3 cover the
+  additional address splits (406, 423 and 432 weak positives) at seed 42.
+  The main split uses seeds 42, 43 and 44. Reported deviations are sample standard deviations.
+- Table S2. data/issuer.csv.gz records the 26 initial listings among 1,157,332
+  candidates and 94 further listings among 1,157,306 remaining candidates.
+  Case numbers are local to each period. Seed 0 denotes a deterministic control.
+  Figure6_ranks.csv gives the two examples (initial case 24 and later case 36).
+  The script cross-checks the plotted ranks against the full known-listing ranks.
+
+## Calculations and scope
+
+Ranks start at 1. The first and last fields bound each equal-score group.
+Average precision averages cumulative precision at the **end** of each positive's
+group. AUROC on weak labels uses midranks. Top-K counts use the stored rank,
+including the original tie break. Precision divides hits by K and recall divides
+hits by the number of known positives. Issuer AP is displayed multiplied by 1,000.
+Unlisted candidates have unknown status. The two periods share a scoring date.
+
+These are processed ranking outputs, without wallet addresses, raw transfers or
+a mapping to identities. They support metric recomputation and case comparisons.
+They cannot reconstruct the original sample, validate how scores were learned,
+rerun training, check historical contract states, or reproduce graph-level
+perturbation experiments and paired bootstrap intervals. The release covers
+evaluation only.

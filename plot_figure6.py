@@ -37,4 +37,3 @@ fig.text(.395,.059,'Address rank (log scale, lower is better)',ha='center',color
 fig.legend(handles=[Line2D([],[],marker=m,color=c,ls='',label=str(s),ms=6) for m,c,s in zip(['o','s','^'],cs,seeds)],loc='lower right',bbox_to_anchor=(.986,.038),ncol=3,frameon=False,handletextpad=.1,columnspacing=.7,fontsize=10)
 for ext in ['png','svg']:fig.savefig(p/('Figure6.'+ext),dpi=400,bbox_inches='tight',pad_inches=.1)
 fig.savefig(p/'preview.png',dpi=108,bbox_inches='tight',pad_inches=.1)
-
