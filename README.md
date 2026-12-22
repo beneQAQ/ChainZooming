@@ -1,6 +1,6 @@
 # ChainZooming verification code
 
-This repository contains the evaluation scripts only. The processed inputs and integrity manifest are distributed separately in the manuscript supplement, Verification.zip (SHA-256 2e1c52c8cf051829123644460cfad0cf06e269b07f6451173f2bf2fa7d3c83b6). Extract that archive into a fresh directory and run the included matching scripts there. The instructions below describe the complete supplementary archive.
+This repository contains the evaluation scripts only. The processed inputs and integrity manifest are distributed separately in the manuscript supplement, Verification.zip (SHA-256 d18a6f5f7ea888dfa0d6c6cbdbc2bd4064bcff37d30719b43ff04072d96c8f2a). Extract that archive into a fresh directory and run the included matching scripts there. The instructions below describe the complete supplementary archive.
 
 # ChainZooming | Verification materials
 
